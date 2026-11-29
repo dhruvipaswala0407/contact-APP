@@ -1356,7 +1356,7 @@ a {
   .footer-inner {
     flex-direction: column;
     text-align: center;
-    display: flex;
+    
   }
 }
 
