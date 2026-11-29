@@ -1,5 +1,5 @@
 const $ = (id) => document.getElementById(id);
-const formValidation = (companyName,managerName,phoneNumber)=> {
+const formValidation = (companyName,managerName,phoneNumber,emailAddress)=> {
     if (companyName.length <= 2) {
         $('field-company').classList.add('has-error');
         $('companyName').focus();
@@ -15,12 +15,19 @@ const formValidation = (companyName,managerName,phoneNumber)=> {
     } else {
         $('field-manager').classList.remove('has-error');
     }
-    if (phoneNumber.length !== 10) {
+    if (phoneNumber.length !== 10 || isNaN(phoneNumber)) {
         $('field-phone').classList.add('has-error');
         $('phoneNumber').focus();
         return 0;
     } else {
         $('field-phone').classList.remove('has-error');
+    }
+    if (!emailAddress.includes('@') || !emailAddress.includes('.')) {
+        $('field-email').classList.add('has-error');
+        $('emailAddress').focus();
+        return 0;
+    } else {
+        $('field-email').classList.remove('has-error');
     }
 }
 const dataArray = JSON.parse(localStorage.getItem('contactDetails')) || [];
@@ -30,7 +37,7 @@ const addCardForm = (e) => {
     const managerName = $('managerName').value.trim();
     const phoneNumber = $('phoneNumber').value.trim();
     const emailAddress = $('emailAddress').value.trim();
-    const validation = formValidation(companyName,managerName,phoneNumber);
+    const validation = formValidation(companyName,managerName,phoneNumber,emailAddress);
     if(validation == 0){
         return;
     }

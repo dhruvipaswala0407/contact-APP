@@ -1,4 +1,5 @@
 let contacts = JSON.parse(localStorage.getItem("contactDetails")) || [];
+ let favArray = JSON.parse(localStorage.getItem("favouriteDetails")) || [];
 const $ = (id) => document.getElementById(id);
 const container = $("contacts-container");
 
@@ -8,17 +9,15 @@ const renderEmptyState = (isSearch) => `
       ${isSearch ? "No matching contacts found" : "No business contacts yet"}
     </h3>
     <p style="color: var(--text-muted); margin-bottom: 1.25rem;">
-      ${
-        isSearch
-          ? "We couldn't find any records matching your search."
-          : "Your directory is currently empty. Add your first corporate record to get started."
-      }
+      ${isSearch
+    ? "We couldn't find any records matching your search."
+    : "Your directory is currently empty. Add your first corporate record to get started."
+  }
     </p>
-    ${
-      isSearch
-        ? `<button type="button" id="clear-search-btn" class="btn btn-sm btn-glass">Clear Search</button>`
-        : `<a href="add-contact.html" class="btn btn-sm btn-primary">+ Add First Contact</a>`
-    }
+    ${isSearch
+    ? `<button type="button" id="clear-search-btn" class="btn btn-sm btn-glass">Clear Search</button>`
+    : `<a href="add-contact.html" class="btn btn-sm btn-primary">+ Add First Contact</a>`
+  }
   </div>
 `;
 const renderCards = (allContacts) => {
@@ -40,17 +39,13 @@ const renderCards = (allContacts) => {
   let htmlContent = "";
 
   allContacts.forEach((contact) => {
-    const initials = contact.companyName
-      ? contact.companyName
-          .split(" ")
-          .map((n) => n[0] + n[1])
-          .join("")
-          .substring(0, 2)
-          .toUpperCase()
-      : "";
+    const words = contact.companyName.trim().split(/\s+/);
+    const initials = words.length > 1
+      ? (words[0][0] + words[1][0]).toUpperCase()
+      : words[0].substring(0, 2).toUpperCase();
     const isFav = contact.favourite === true;
     htmlContent += `
-    <article class="glass-panel glass-panel-hover contact-card ${isFav ? 'contact-card-active':""} " data-id="${contact.id}">
+    <article class="glass-panel glass-panel-hover contact-card ${isFav ? 'contact-card-active' : ""} " data-id="${contact.id}">
     ${isFav ? '<div class="contact-active1"></div>' : ""}
         <div>
           <div class="card-header-row">
@@ -65,8 +60,8 @@ const renderCards = (allContacts) => {
               </div>
             </div>
            
-            <label id="ToggleFavorite" class="fav-star-btn ${isFav ? 'ActiveChecked': ""}">
-              <svg class="${isFav ? 'fav-checkbox-active' :""}" width="18" height="18" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <label for="ToggleFavorite" class="fav-star-btn ${isFav ? 'ActiveChecked' : ""}">
+              <svg class="${isFav ? 'fav-checkbox-active' : ""}" width="18" height="18" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
               </svg>
             </label>
@@ -76,7 +71,7 @@ const renderCards = (allContacts) => {
             <div class="contact-item-row">
               <div class="item-left">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-                <a href="tel:${contact.phoneNumber}" class="item-link" title="Call ${contact.companyName}">${contact.phoneNumber}</a>
+                <a href="tel:${contact.phoneNumber}" class="item-link" title="Call ${contact.companyName}">+91 ${contact.phoneNumber}</a>
               </div>
             </div>
 
@@ -139,6 +134,8 @@ modal_ConfirmBtn.addEventListener("click", () => {
   if (deletId === null) return;
   contacts = contacts.filter((item) => String(item.id) !== String(deletId));
   localStorage.setItem("contactDetails", JSON.stringify(contacts));
+  favArray = favArray.filter((item) => String(item.id) !== String(deletId));
+  localStorage.setItem("favouriteDetails", JSON.stringify(favArray));
   deletId = null;
   renderCards(contacts);
 });
@@ -151,7 +148,28 @@ inputCard.addEventListener("input", (e) => {
   });
   renderCards(results);
 });
+// Sort Function
+const sortSelect = $("sort-select");
 
+sortSelect.addEventListener("change", (e) => {
+  const sortBy = e.target.value;
+  // મૂળ એરે ન બદલાય તે માટે [...contacts] થી કોપી બનાવીએ છીએ
+  let sortedList = [...contacts];
+
+  if (sortBy === "company-az") {
+    sortedList.sort((a, b) => a.companyName.localeCompare(b.companyName));
+  } else if (sortBy === "company-za") {
+    sortedList.sort((a, b) => b.companyName.localeCompare(a.companyName));
+  } else if (sortBy === "manager-az") {
+    sortedList.sort((a, b) => a.managerName.localeCompare(b.managerName));
+  } else if (sortBy === "manager-za") {
+    sortedList.sort((a, b) => b.managerName.localeCompare(a.managerName));
+  } else if (sortBy === "newest") {
+    sortedList.sort((a, b) => b.id - a.id);
+  }
+
+  renderCards(sortedList);
+});
 //favourite function
 let favId = null;
 container.addEventListener("click", (e) => {
@@ -161,20 +179,20 @@ container.addEventListener("click", (e) => {
   if (!card) return;
   favId = card.dataset.id;
 
-  let favArray = JSON.parse(localStorage.getItem("favouriteDetails")) || [];
-  let index = contacts.findIndex((contact) => {return contact.id == favId;});
-  let favouriteindex = favArray.findIndex((contact) => {return contact.id == favId;});
+ 
+  let index = contacts.findIndex((contact) => { return contact.id == favId; });
+  let favouriteindex = favArray.findIndex((contact) => { return contact.id == favId; });
   if (index === -1) return
 
   if (favouriteindex !== -1) {
-    const favRemove = favArray.filter((contact) => {return contact.id != favId;});
+    favArray = favArray.filter((contact) => { return contact.id != favId; });
     contacts[index].favourite = false;
-    localStorage.setItem("favouriteDetails", JSON.stringify(favRemove));
+    localStorage.setItem("favouriteDetails", JSON.stringify(favArray));
   } else {
     contacts[index].favourite = true;
     favArray.push(contacts[index]);
     localStorage.setItem("favouriteDetails", JSON.stringify(favArray));
   }
   localStorage.setItem("contactDetails", JSON.stringify(contacts));
-   renderCards(contacts);
+  renderCards(contacts);
 });

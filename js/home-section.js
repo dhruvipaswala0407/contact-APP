@@ -1,26 +1,22 @@
 let favContacts = JSON.parse(localStorage.getItem("favouriteDetails")) || [];
 const $ = (id) => document.getElementById(id);
-const favContainer = $("favourite-contacts-list"); 
-const contacts = JSON.parse(localStorage.getItem("contactDetails"))|| [];
-$('total-contacts-count').innerHTML= contacts.length;
- // Card Print
+const favContainer = $("favourite-contacts-list");
+const contacts = JSON.parse(localStorage.getItem("contactDetails")) || [];
+$('total-contacts-count').innerHTML = contacts.length;
+// Card Print
 const renderCards = (allContacts) => {
-$("stat-card").innerText = `${allContacts.length}`
-$('home-section-badge').innerText = `${allContacts.length} VIP Contacts`
-let htmlContent = "";
+  $("fav-contacts-count").innerText = `${allContacts.length}`
+  $('home-section-badge').innerText = `${allContacts.length} VIP Contacts`
+  let htmlContent = "";
 
-  allContacts.slice(0,3).forEach((contact) => {
-    const initials = contact.companyName
-      ? contact.companyName
-          .split(" ")
-          .map((n) => n[0] + n[1])
-          .join("")
-          .substring(0, 2)
-          .toUpperCase()
-      : "";
-const isFav = contact.favourite === true;
+  allContacts.slice(0, 3).forEach((contact) => {
+    const words = contact.companyName.trim().split(/\s+/);
+    const initials = words.length > 1
+      ? (words[0][0] + words[1][0]).toUpperCase()
+      : words[0].substring(0, 2).toUpperCase();
+    const isFav = contact.favourite === true;
     htmlContent += `
-          <article class="glass-panel glass-panel-hover contact-card ${isFav ? 'contact-card-active':""} "
+          <article class="glass-panel glass-panel-hover contact-card ${isFav ? 'contact-card-active' : ""} "
             data-id="${contact.id}">
             ${isFav ? '<div class="contact-active1"></div>' : ""}
             <div>
@@ -41,8 +37,8 @@ const isFav = contact.favourite === true;
                   </div>
                 </div>
 
-                <label id="ToggleFavorite" class="fav-star-btn ${isFav ? 'ActiveChecked': ""}">
-                  <svg class="${isFav ? 'fav-checkbox-active' :""}" width="18" height="18" viewBox="0 0 24 24"
+                <label for="ToggleFavorite" class="fav-star-btn ${isFav ? 'ActiveChecked' : ""}">
+                  <svg class="${isFav ? 'fav-checkbox-active' : ""}" width="18" height="18" viewBox="0 0 24 24"
                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <polygon
                       points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">

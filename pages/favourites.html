@@ -113,7 +113,7 @@
             <circle cx="11" cy="11" r="8"></circle>
             <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
           </svg>
-          <input type="text" class="search-field" placeholder="Filter favourite contacts by company, manager..." autocomplete="off" id="search-input">
+          <input type="text" class="search-field" placeholder="Filter favourite contacts by company Name...." autocomplete="off" id="search-input">
         </div>
 
         <!-- Sort Select Dropdown -->
@@ -139,7 +139,7 @@
 
   <!-- Pure CSS Unfavourite Confirmation Modal Dialog (:target) -->
   <div class="modal-overlay" id="unfav-modal" role="dialog" aria-modal="true" aria-labelledby="unfav-title">
-    <a href="#" class="modal-backdrop-close" aria-label="Close modal"></a>
+    <a href="#close" class="modal-backdrop-close" aria-label="Close modal"></a>
     <div class="modal-card">
       <div class="modal-icon-badge" style="background: rgba(245, 158, 11, 0.15); border-color: rgba(245, 158, 11, 0.35); color: #f59e0b;">
         <svg width="28" height="28" viewBox="0 0 24 24" fill="#f59e0b" stroke="#f59e0b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
@@ -152,8 +152,8 @@
       </p>
 
       <div style="display: flex; gap: 12px; justify-content: center;">
-        <a href="#" class="btn btn-glass" style="flex: 1;">Cancel</a>
-        <a href="favourites.html" class="btn btn-primary" style="flex: 1; background: linear-gradient(135deg, #f59e0b, #d97706); border: none; color: #070913; font-weight: 700;">Confirm</a>
+        <a href="#close" class="btn btn-glass" style="flex: 1;" id="unfav-cancel">Cancel</a>
+        <a href="favourites.html" class="btn btn-primary" style="flex: 1; background: linear-gradient(135deg, #f59e0b, #d97706); border: none; color: #070913; font-weight: 700;" id="unfav-confirm">Confirm</a>
       </div>
     </div>
   </div>

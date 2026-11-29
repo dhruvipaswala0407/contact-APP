@@ -16,20 +16,9 @@ let index = contacts.findIndex((item) => {
 const captionName = document.querySelector("#edit-caption p strong");
 captionName.textContent = contacts[index].companyName;
 
-//select filde
-const companyName = $("companyName");
-const managerName = $("managerName");
-const phoneNumber = $("phoneNumber");
-const emailAddress = $("emailAddress");
-
-//find value in index
-companyName.value = contacts[index].companyName;
-managerName.value = contacts[index].managerName;
-phoneNumber.value = contacts[index].phoneNumber;
-emailAddress.value = contacts[index].emailAddress;
 
 //validation
-const formValidation = (companyName, managerName, phoneNumber) => {
+const formValidation = (companyName, managerName, phoneNumber, emailAddress) => {
   if (companyName.length <= 2) {
     $("field-company").classList.add("has-error");
     $("companyName").focus();
@@ -45,12 +34,19 @@ const formValidation = (companyName, managerName, phoneNumber) => {
   } else {
     $("field-manager").classList.remove("has-error");
   }
-  if (phoneNumber.length !== 10) {
-    $("field-phone").classList.add("has-error");
-    $("phoneNumber").focus();
+  if (phoneNumber.length !== 10 || isNaN(phoneNumber)) {
+    $('field-phone').classList.add('has-error');
+    $('phoneNumber').focus();
     return 0;
   } else {
-    $("field-phone").classList.remove("has-error");
+    $('field-phone').classList.remove('has-error');
+  }
+  if (!emailAddress.includes('@') || !emailAddress.includes('.')) {
+    $('field-email').classList.add('has-error');
+    $('emailAddress').focus();
+    return 0;
+  } else {
+    $('field-email').classList.remove('has-error');
   }
 };
 
@@ -58,22 +54,41 @@ const formValidation = (companyName, managerName, phoneNumber) => {
 const form = $("edit-form");
 form.addEventListener("submit", (e) => {
   e.preventDefault();
+  //select filde
+  const companyName = $("companyName").value.trim();
+  const managerName = $("managerName").value.trim();
+  const phoneNumber = $("phoneNumber").value.trim();
+  const emailAddress = $("emailAddress").value.trim();
 
-  const validation = formValidation(companyName.value,managerName.value,phoneNumber.value)
+  //find value in index
+  companyName.value = contacts[index].companyName;
+  managerName.value = contacts[index].managerName;
+  phoneNumber.value = contacts[index].phoneNumber;
+  emailAddress.value = contacts[index].emailAddress;
+
+  const validation = formValidation(companyName, managerName, phoneNumber, emailAddress)
   if (validation == 0) {
     return;
   }
 
   const data_Obj = {
-    id:conatct_id,
-    companyName:companyName.value,
-    managerName:managerName.value,
-    phoneNumber:phoneNumber.value,
-    emailAddress:emailAddress.value
-}
-
-   contacts[index] = data_Obj;
+    id: conatct_id,
+    companyName: companyName,
+    managerName: managerName,
+    phoneNumber: phoneNumber,
+    emailAddress: emailAddress,
+    favourite: contacts[index].favourite
+  }
+  //update orignal
+  contacts[index] = data_Obj;
   localStorage.setItem("contactDetails", JSON.stringify(contacts));
+  //update favourite 
+  let favArray = JSON.parse(localStorage.getItem("favouriteDetails")) || [];
+  let favIndex = favArray.findIndex((item) => item.id == conatct_id);
+  if (favIndex !== -1) {
+    favArray[favIndex] = data_Obj;
+    localStorage.setItem("favouriteDetails", JSON.stringify(favArray));
+  }
   //page change
-window.location.href = 'contacts.html'
+  window.location.href = 'contacts.html'
 });
