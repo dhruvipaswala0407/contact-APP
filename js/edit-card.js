@@ -1,11 +1,11 @@
 //fetch url
 let url = new URLSearchParams(window.location.search);
 let conatct_id = Number(url.get("id"));
-// console.log(conatct_id);
+
 const $ = (id) => document.getElementById(id);
 //fetch all recode
 let contacts = JSON.parse(localStorage.getItem("contactDetails")) || [];
-// console.log(contacts);
+
 
 //fine index
 let index = contacts.findIndex((item) => {
@@ -15,7 +15,11 @@ let index = contacts.findIndex((item) => {
 
 const captionName = document.querySelector("#edit-caption p strong");
 captionName.textContent = contacts[index].companyName;
-
+//find value in index
+$("companyName").value = contacts[index].companyName;
+$("managerName").value = contacts[index].managerName;
+$("phoneNumber").value = contacts[index].phoneNumber;
+$("emailAddress").value = contacts[index].emailAddress;
 
 //validation
 const formValidation = (companyName, managerName, phoneNumber, emailAddress) => {
@@ -59,12 +63,6 @@ form.addEventListener("submit", (e) => {
   const managerName = $("managerName").value.trim();
   const phoneNumber = $("phoneNumber").value.trim();
   const emailAddress = $("emailAddress").value.trim();
-
-  //find value in index
-  companyName.value = contacts[index].companyName;
-  managerName.value = contacts[index].managerName;
-  phoneNumber.value = contacts[index].phoneNumber;
-  emailAddress.value = contacts[index].emailAddress;
 
   const validation = formValidation(companyName, managerName, phoneNumber, emailAddress)
   if (validation == 0) {

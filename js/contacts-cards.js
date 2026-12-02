@@ -1,5 +1,5 @@
 let contacts = JSON.parse(localStorage.getItem("contactDetails")) || [];
- let favArray = JSON.parse(localStorage.getItem("favouriteDetails")) || [];
+let favArray = JSON.parse(localStorage.getItem("favouriteDetails")) || [];
 const $ = (id) => document.getElementById(id);
 const container = $("contacts-container");
 
@@ -153,7 +153,7 @@ const sortSelect = $("sort-select");
 
 sortSelect.addEventListener("change", (e) => {
   const sortBy = e.target.value;
-  // મૂળ એરે ન બદલાય તે માટે [...contacts] થી કોપી બનાવીએ છીએ
+ 
   let sortedList = [...contacts];
 
   if (sortBy === "company-az") {
