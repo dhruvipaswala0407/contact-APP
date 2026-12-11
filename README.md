@@ -21,23 +21,10 @@ The **Digital Contact Book** is an intuitive, client-side contact management web
 
 ---
 
-## 🎥 Experience & Walkthrough
+## 🎥 Project Walkthrough & Demo
 
-> *Experience the application in action! Watch the full UI walkthrough and feature demonstration below.*
-
-<!-- 
-  💡 HOW TO ADD YOUR VIDEO ON GITHUB:
-  1. Open your README.md on GitHub and click the Edit (pencil) icon.
-  2. Drag and drop your .mp4 or .mov screen recording directly into the editor.
-  3. GitHub will automatically upload it and generate a hosted video URL! 
-  4. Replace the placeholder comment below with that generated link.
--->
-
-<div align="center">
-  
-  **[🎬 Watch the Full Application Walkthrough Video Here](#)** *(Drag & drop your video file into the GitHub README editor to embed it directly)*
-
-</div>
+- 🌐 **Live Application:** [https://dhruvipaswala0407.github.io/project-APIs/](https://dhruvipaswala0407.github.io/contact-APP/)
+- 🎬 **Video Walkthrough:** [https://drive.google.com/drive/folders/1_6TjIXaMBEbZdck1gIH8CH3EkAVZv7dw?dmr=1&ec=wgc-drive-hero-goto](https://drive.google.com/drive/folders/1_6TjIXaMBEbZdck1gIH8CH3EkAVZv7dw?dmr=1&ec=wgc-drive-hero-goto)
 
 ---
 
